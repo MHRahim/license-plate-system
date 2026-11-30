@@ -1,0 +1,52 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# Virtual environments / env
+.venv/
+venv/
+ENV/
+env/
+.env
+.env.*
+!.env.example
+
+# Project runtime/output
+captures/
+logs/
+*.log
+
+# Local DB / secrets / runtime artifacts
+*.sqlite3
+*.db
+*.pem
+*.key
+
+# App/model artifacts (keep placeholders if needed)
+# models/
+
+# Project notes
+AGENTS.md
+worklog.md

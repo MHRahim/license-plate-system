@@ -1,0 +1,29 @@
+# Core & Backend
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+sqlalchemy==2.0.35
+psycopg2-binary==2.9.9
+alembic==1.13.3
+pydantic==2.9.2
+pydantic-settings==2.5.2
+python-jose[cryptography]==3.3.0
+argon2-cffi==23.1.0
+python-multipart==0.0.12
+websockets==13.1
+httpx==0.27.2
+
+# Desktop GUI
+PySide6==6.7.2
+
+# Computer Vision & ANPR
+opencv-python-headless==4.10.0.84
+ultralytics==8.3.0
+torch==2.4.1
+torchvision==0.19.1
+paddlepaddle==2.6.2
+paddleocr==2.8.1
+numpy==1.26.4
+Pillow==10.4.0
+
+# Packaging
+pyinstaller==6.10.0

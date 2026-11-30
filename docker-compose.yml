@@ -1,0 +1,48 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: anpr_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: anpr_user
+      POSTGRES_PASSWORD: anpr_secret_password
+      POSTGRES_DB: anpr_db
+    # ports:
+    #   - "5432:5432"  # disabled: host 127.0.0.1:5432 already in use
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./database/schema_and_seed.sql:/docker-entrypoint-initdb.d/01_init.sql:ro
+    networks:
+      - anpr_net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U anpr_user -d anpr_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    container_name: anpr_backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg2://anpr_user:anpr_secret_password@db:5432/anpr_db
+      SECRET_KEY: change-this-in-production-to-a-long-random-hex-string
+      CAPTURE_DIR: /app/captures
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./captures:/app/captures
+    networks:
+      - anpr_net
+
+networks:
+  anpr_net:
+    driver: bridge
+
+volumes:
+  pgdata:
