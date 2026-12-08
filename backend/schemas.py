@@ -78,7 +78,7 @@ class VehicleOut(BaseModel):
 class GuestCreate(BaseModel):
     guest_name: str
     plate_number: str
-    resident_id: UUID
+    resident_id: Optional[UUID] = None
     valid_from: datetime
     valid_until: datetime
 
@@ -94,7 +94,7 @@ class GuestOut(BaseModel):
     id: UUID
     guest_name: str
     plate_number: str
-    resident_id: UUID
+    resident_id: Optional[UUID] = None
     valid_from: datetime
     valid_until: datetime
     status: RecordStatus

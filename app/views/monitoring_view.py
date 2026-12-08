@@ -114,14 +114,22 @@ class MonitoringView(QWidget):
         self.manual_camera_combo.clear()
         try:
             cameras = self.api.get("/api/cameras")
-            recent = self.api.get("/api/events", params={"limit": 30})
-            pending = self.api.get("/api/pending-detections")
-            self._events_cache = recent
-            self._pending_cache = pending
-            self._render_table()
-            self._render_pending()
-        except Exception:
+        except Exception as exc:
+            print(f"[UI DEBUG] cameras fetch failed: {exc}")
             cameras = []
+        try:
+            self._events_cache = self.api.get("/api/events", params={"limit": 30})
+            self._render_table()
+        except Exception as exc:
+            print(f"[UI DEBUG] events fetch failed: {exc}")
+        try:
+            self._pending_cache = self.api.get("/api/pending-detections")
+            self._render_pending()
+        except Exception as exc:
+            print(f"[UI DEBUG] pending fetch failed: {exc}")
+            self._pending_cache = []
+            self._render_pending()
+        print(f"[UI DEBUG] cameras fetched: {len(cameras)}")
 
         for cam in cameras:
             self.manual_camera_combo.addItem(f"{cam['name']} [{cam['direction']}]", cam)
@@ -170,9 +178,13 @@ class MonitoringView(QWidget):
 
     def _on_frame(self, cam_id: str, qimg):
         lbl = self.video_labels.get(cam_id)
-        if lbl:
-            pix = QPixmap.fromImage(qimg).scaled(lbl.size(), Qt.KeepAspectRatio, Qt.SmoothTransformation)
-            lbl.setPixmap(pix)
+        if not lbl:
+            return
+        target = lbl.size()
+        if target.width() < 2 or target.height() < 2:
+            target = qimg.size()
+        pix = QPixmap.fromImage(qimg).scaled(target, Qt.KeepAspectRatio, Qt.SmoothTransformation)
+        lbl.setPixmap(pix)
 
     def _on_cam_status(self, cam_id: str, status_txt: str):
         lbl = self.status_labels.get(cam_id)

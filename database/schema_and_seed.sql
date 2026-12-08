@@ -105,7 +105,7 @@ CREATE TABLE IF NOT EXISTS guests (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
     guest_name VARCHAR(120) NOT NULL,
     plate_number VARCHAR(20) NOT NULL,
-    resident_id UUID NOT NULL REFERENCES residents(id) ON DELETE CASCADE,
+    resident_id UUID REFERENCES residents(id) ON DELETE SET NULL,
     valid_from TIMESTAMPTZ NOT NULL,
     valid_until TIMESTAMPTZ NOT NULL,
     status record_status NOT NULL DEFAULT 'ACTIVE',

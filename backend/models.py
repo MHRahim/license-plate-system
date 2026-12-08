@@ -111,7 +111,7 @@ class Guest(Base):
     id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
     guest_name = Column(String(120), nullable=False)
     plate_number = Column(String(20), nullable=False, index=True)
-    resident_id = Column(UUID(as_uuid=True), ForeignKey("residents.id", ondelete="CASCADE"), nullable=False)
+    resident_id = Column(UUID(as_uuid=True), ForeignKey("residents.id", ondelete="SET NULL"), nullable=True)
     valid_from = Column(DateTime(timezone=True), nullable=False)
     valid_until = Column(DateTime(timezone=True), nullable=False)
     status = Column(SAEnum(RecordStatus, name="record_status"), nullable=False, default=RecordStatus.ACTIVE)

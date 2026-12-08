@@ -116,31 +116,17 @@ class GuestView(QWidget):
             pass
 
     def add_guest(self):
-        try:
-            residents = self.api.get("/api/residents")
-        except Exception as exc:
-            QMessageBox.warning(self, "Error", str(exc))
+        gname, ok = QInputDialog.getText(self, "Guest Name", "Full Name:")
+        if not ok or not gname.strip():
             return
-        if not residents:
-            QMessageBox.warning(self, "No Residents", "Create a resident record first.")
-            return
-        res_labels = [f"{r['house_number']} - {r['full_name']}" for r in residents]
-        choice, ok = QInputDialog.getItem(self, "Select Host Resident", "Resident:", res_labels, 0, False)
-        if not ok:
-            return
-        resident_id = residents[res_labels.index(choice)]["id"]
-        gname, ok2 = QInputDialog.getText(self, "Guest Name", "Full Name:")
-        if not ok2 or not gname.strip():
-            return
-        plate, ok3 = QInputDialog.getText(self, "Guest Plate", "License Plate:")
-        if not ok3 or not plate.strip():
+        plate, ok2 = QInputDialog.getText(self, "Guest Plate", "License Plate:")
+        if not ok2 or not plate.strip():
             return
         now = datetime.now(timezone.utc)
         try:
             self.api.post("/api/guests", {
                 "guest_name": gname.strip(),
                 "plate_number": plate.strip(),
-                "resident_id": resident_id,
                 "valid_from": now.isoformat(),
                 "valid_until": (now + timedelta(hours=24)).isoformat(),
             })

@@ -91,7 +91,7 @@ class ANPRPipeline:
         if not tokens:
             return "", 0.0
 
-        plate_re = re.compile(r"^([A-Z]{1,2})(\d{1,4})([A-Z]{0,3})$")
+        plate_re = re.compile(r"^([A-Z]{1,2})(\d{1,4})([A-Z]{1,3})$")
 
         def format_plate(s: str) -> str:
             m = plate_re.match(s)
